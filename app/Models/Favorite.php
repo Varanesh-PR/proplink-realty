@@ -1,4 +1,3 @@
-
 <?php
 
 namespace App\Models;
@@ -6,31 +5,20 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class ContactMessage extends Model
+class Favorite extends Model
 {
     protected $fillable = [
+        'user_id',
         'property_id',
-        'sender_id',
-        'seller_id',
-        'name',
-        'email',
-        'phone',
-        'message',
-        'is_read',
     ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 
     public function property(): BelongsTo
     {
         return $this->belongsTo(Property::class);
-    }
-
-    public function sender(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'sender_id');
-    }
-
-    public function seller(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'seller_id');
     }
 }
